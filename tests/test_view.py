@@ -259,13 +259,16 @@ class TestTurnOrderAndComposition:
         view = build_view(artifacts)
         assert view.cards == () and view.alerts == ()
 
-    def test_cost_is_absent_when_the_provider_reports_nothing(self):
+    def test_cost_is_absent_without_usage_or_elapsed_time(self):
         assert turn_cost_line(None) is None
         assert turn_cost_line({"model_calls": 2}) is None
         assert "2 model calls" in turn_cost_line(
             {"total_tokens": 10, "input_tokens": 8, "output_tokens": 2, "model_calls": 2})
         assert "1 model call" in turn_cost_line(
             {"total_tokens": 10, "input_tokens": 8, "output_tokens": 2, "model_calls": 1})
+
+    def test_elapsed_time_is_visible_without_token_counts(self):
+        assert build_view({"elapsed_s": 12.34}).cost == "12.3 s elapsed"
 
 
 class TestStrictSerialisation:

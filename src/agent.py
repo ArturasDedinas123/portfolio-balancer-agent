@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Iterator
+from time import perf_counter
 
 from langchain.agents import create_agent
 from langchain.tools import ToolRuntime
@@ -483,6 +484,7 @@ def stream_turn(agent, question: str, thread_id: str = "default") -> Iterator[di
     thread would both slice from the same offset and cross each other's artifacts. Callers
     that can be concurrent — i.e. the API, not Streamlit — must serialise per thread.
     """
+    started = perf_counter()
     _log.info("user prompt: %s", question)
     config = {"configurable": {"thread_id": thread_id}}
     # How much history already exists, so this turn's output can be isolated from it.
@@ -530,6 +532,7 @@ def stream_turn(agent, question: str, thread_id: str = "default") -> Iterator[di
     # Session state travels out with the turn so the UI can show what the agent believes
     # about this conversation — and so the user can correct it.
     artifacts["profile"] = final_state.get("profile")
+    artifacts["elapsed_s"] = perf_counter() - started
     yield {"type": "done", "answer": answer, "artifacts": artifacts}
 
 

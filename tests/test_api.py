@@ -52,9 +52,10 @@ class _Final:
 # names. A differently-named fake is ignored and every step assertion below would pass
 # vacuously with zero events — which is exactly how it was caught in the agent tests.
 class AIMessage:
-    def __init__(self, calls=()):
+    def __init__(self, calls=(), usage_metadata=None):
         self.tool_calls = list(calls)
         self.content = ""
+        self.usage_metadata = usage_metadata
 
 
 class ToolMessage:
@@ -77,8 +78,8 @@ def _metrics_result(**over):
     return base
 
 
-def _default_states(result=None):
-    ai = AIMessage([{"name": "get_fund_metrics"}])
+def _default_states(result=None, usage_metadata=None):
+    ai = AIMessage([{"name": "get_fund_metrics"}], usage_metadata=usage_metadata)
     tool = ToolMessage("get_fund_metrics", result if result is not None else _metrics_result())
     return [{"messages": [ai]}, {"messages": [ai, tool]}, {"messages": [ai, tool, _Final()]}]
 
@@ -175,13 +176,21 @@ class TestStreaming:
         assert [e["type"] for e in events] == ["step", "step", "done"]
         assert events[0]["tool"] == "get_fund_metrics"
 
-    def test_done_carries_a_built_view_not_raw_artifacts(self, client):
+    def test_done_carries_a_built_view_not_raw_artifacts(self, client, monkeypatch):
+        readings = iter((10.0, 12.5))
+        monkeypatch.setattr("src.agent.perf_counter", lambda: next(readings))
+        api_main.app.state.agent = StubAgent(_default_states(
+            usage_metadata={"input_tokens": 5064, "output_tokens": 333},
+        ))
         tid = new_thread(client)
         done = sse_events(client.post("/api/chat", json={"thread_id": tid, "message": "hi"}))[-1]
         assert done["answer"] == "the answer"
         card = done["view"]["cards"][0]
         assert card["disclosure"] == "89 months, not the full 10y requested"
         assert card["title"].startswith("📈")
+        assert done["view"]["cost"] == (
+            "🧮 5,397 tokens this turn (5,064 in · 333 out) across 1 model call · 2.5 s elapsed"
+        )
 
     def test_the_wire_carries_nothing_the_ui_does_not_show(self, client):
         """`artifacts` holds full retrieved passages, the covariance matrix and

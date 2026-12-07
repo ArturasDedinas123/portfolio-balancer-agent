@@ -223,8 +223,8 @@ def _render_tool_result(tr: dict, key: str, show_provenance: bool = True) -> Non
             st.caption(result["assumptions"])
 
 
-def _render_turn_cost(usage: dict | None) -> None:
-    """Tokens for the WHOLE turn, not the final model call.
+def _render_turn_cost(usage: dict | None, elapsed_s: float | None) -> None:
+    """Token usage and elapsed time for the whole turn.
 
     A tool-calling turn is several round trips and each one resends the context, so the
     visible answer is a fraction of what the turn cost: one measured turn made 3 model calls
@@ -236,7 +236,7 @@ def _render_turn_cost(usage: dict | None) -> None:
     through `usage_metadata`. Showing counts that are true beats showing a currency figure
     that quietly is not.
     """
-    line = turn_cost_line(usage)
+    line = turn_cost_line(usage, elapsed_s)
     if line:
         st.caption(line)
 
@@ -253,7 +253,7 @@ def _render_artifacts(artifacts: dict | None, key: str) -> None:
     provenance_at = provenance_index(tool_results)
     for i, tr in enumerate(tool_results):
         _render_tool_result(tr, key=f"{key}_{i}", show_provenance=(i == provenance_at))
-    _render_turn_cost(artifacts.get("usage"))
+    _render_turn_cost(artifacts.get("usage"), artifacts.get("elapsed_s"))
     unique = dedupe_sources(artifacts.get("sources"))
     if unique:
         with st.expander(f"📚 Sources ({len(unique)})"):

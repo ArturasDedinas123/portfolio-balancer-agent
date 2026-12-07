@@ -106,16 +106,42 @@ def resolve_yahoo_symbol(isin: str, base_ticker: str | None = None) -> str | Non
 
 # --- justETF source (justetf-scraping) -------------------------------------
 def _load_overview():
-    """Load the justETF overview (ISIN-indexed DataFrame). Requires justetf-scraping."""
+    """Load the justETF fields used by the catalog into an ISIN-indexed DataFrame."""
+    import pandas as pd
+
     try:
-        import justetf_scraping # type: ignore[import-not-found]
+        from justetf_scraping.overview import load_raw_overview  # type: ignore[import-not-found]
     except ImportError:
         sys.exit(
             "justetf-scraping is not installed (it is not an app dependency). Run via:\n"
             '  uv run --with "git+https://github.com/druzsan/justetf-scraping" '
             "python scripts/enrich_catalog_justetf.py ..."
         )
-    return justetf_scraping.load_overview()
+
+    # The screener localizes inception dates. The app only needs fund metadata,
+    # so select those fields before doing any conversions.
+    overview = pd.DataFrame(load_raw_overview())
+    if overview.empty:
+        raise RuntimeError("justETF returned an empty ETF overview.")
+    columns = {
+        "isin": "isin",
+        "ticker": "ticker",
+        "name": "name",
+        "strategy": "strategy",
+        "domicileCountry": "domicile_country",
+        "fundCurrency": "currency",
+        "distributionPolicy": "dividends",
+        "ter": "ter",
+        "replicationMethod": "replication",
+        "fundSize": "size",
+    }
+    overview = overview[list(columns)].rename(columns=columns).replace("-", None)
+    for column in ("name", "domicile_country", "currency", "dividends", "replication"):
+        overview[column] = overview[column].astype("string").str.replace("<br />", " ", regex=False)
+    overview["currency"] = overview["currency"].str.removesuffix(" Hedged")
+    overview["ter"] = pd.to_numeric(overview["ter"].astype("string").str.removesuffix("%"))
+    overview["size"] = pd.to_numeric(overview["size"].astype("string").str.replace(",", ""))
+    return overview.set_index("isin")
 
 
 def _coerce(value):
@@ -188,10 +214,9 @@ def _name_key(name) -> str:
 def _enrich_from_catalog(overview) -> list[dict]:
     """Enrich the curated funds: keep verified ticker/name/class, add justETF fields.
 
-    Match by base ticker first, then by a SHARE-CLASS-AWARE normalised name (covers
-    secondary exchange lines whose Yahoo base differs from justETF's primary ticker
-    while keeping Acc vs Dist distinct, so ISIN/distribution don't leak across share
-    classes). The curated name stays authoritative for distribution.
+    Match a verified ISIN directly when the curated listing has one. For listings
+    without an ISIN, try the base ticker and then a share-class-aware normalised
+    name. The curated name stays authoritative for distribution.
     """
     from src.catalog import _FALLBACK_FUNDS
 
@@ -207,11 +232,15 @@ def _enrich_from_catalog(overview) -> list[dict]:
     for fund in _FALLBACK_FUNDS:
         record = dict(fund)  # preserve structured tags (asset_class/region/sub_type)
         match = None
-        if ticker_col is not None:
+        verified_isin = fund.get("isin")
+        if verified_isin is not None:
+            if verified_isin in overview.index:
+                match = (verified_isin, overview.loc[verified_isin])
+        elif ticker_col is not None:
             hit = overview[ticker_col == fund["ticker"].split(".")[0].upper()]
             if len(hit):
                 match = (hit.index[0], hit.iloc[0])
-        if match is None:
+        if match is None and verified_isin is None:
             match = name_index.get(_name_key(fund["name"]))
         if match is not None:
             record.update(_row_fields(match[0], match[1]))
@@ -278,7 +307,7 @@ def main() -> None:
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2, ensure_ascii=False)
     enriched = sum(1 for r in usable if r.get("ter") is not None)
-    print(f"Wrote {len(usable)} funds ({enriched} with justETF metadata) -> {args.out}. The app loads this automatically.")
+    print(f"Wrote {len(usable)} funds ({enriched} with justETF metadata) -> {args.out}")
 
 
 if __name__ == "__main__":

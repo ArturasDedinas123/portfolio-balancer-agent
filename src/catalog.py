@@ -9,6 +9,7 @@ about diversification (asset class / region / sub-type). Curated so that every
 Schema per fund:
   ticker     Yahoo symbol (verified to resolve; European listings carry a suffix)
   name       fund name
+  isin       optional verified share-class identifier for catalog enrichment
   asset_class  Equity | Bond | Commodity
   region     Global | Developed World | United States | Europe | United Kingdom |
              Emerging Markets | Japan | Asia-Pacific
@@ -36,7 +37,7 @@ _FALLBACK_FUNDS = [
     {"ticker": "VWRL.L", "name": "Vanguard FTSE All-World UCITS ETF (Dist)", "asset_class": "Equity", "region": "Global", "sub_type": "Large/Mid cap"},
     {"ticker": "VWRP.L", "name": "Vanguard FTSE All-World UCITS ETF (Acc)", "asset_class": "Equity", "region": "Global", "sub_type": "Large/Mid cap"},
     {"ticker": "SPYI.DE", "name": "SPDR MSCI ACWI IMI UCITS ETF (Acc)", "asset_class": "Equity", "region": "Global", "sub_type": "Large/Mid/Small cap"},
-    {"ticker": "ISAC.L", "name": "iShares MSCI ACWI UCITS ETF (Acc)", "asset_class": "Equity", "region": "Global", "sub_type": "Large/Mid cap"},
+    {"ticker": "ISAC.L", "name": "iShares MSCI ACWI UCITS ETF (Acc)", "isin": "IE00B6R52259", "asset_class": "Equity", "region": "Global", "sub_type": "Large/Mid cap"},
     {"ticker": "VHYL.L", "name": "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist)", "asset_class": "Equity", "region": "Global", "sub_type": "Dividend"},
     {"ticker": "ISPA.DE", "name": "iShares STOXX Global Select Dividend 100 UCITS ETF (Dist)", "asset_class": "Equity", "region": "Global", "sub_type": "Dividend"},
     # Developed World

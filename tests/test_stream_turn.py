@@ -102,18 +102,21 @@ class TestAskIsAFaithfulCollector:
         params = list(inspect.signature(ask).parameters)
         assert params == ["agent", "question", "thread_id", "on_step"]
 
-    def test_returns_the_same_answer_and_artifacts_as_the_stream(self):
+    def test_returns_the_same_answer_and_artifacts_as_the_stream(self, monkeypatch):
         """The WHOLE artifacts dict, not just `tool_results`.
 
         Comparing one key would pass while `sources`, `usage`, `ungrounded_tickers` or
         `profile` silently diverged — and those are what the evaluation scripts and the
         disclosure rendering actually consume.
         """
+        readings = iter((10.0, 12.5, 50.0, 52.5))
+        monkeypatch.setattr("src.agent.perf_counter", lambda: next(readings))
         states = _states_for_one_tool_call()
         answer, artifacts = ask(FakeAgent(states), "q", "t")
         done = list(stream_turn(FakeAgent(states), "q", "t"))[-1]
         assert answer == done["answer"]
         assert artifacts == done["artifacts"]
+        assert artifacts["elapsed_s"] == 2.5
         assert set(artifacts) >= {"tool_results", "sources", "ungrounded_tickers", "profile"}
 
     def test_an_empty_stream_still_yields_a_well_formed_turn(self):

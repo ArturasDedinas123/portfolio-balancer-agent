@@ -302,22 +302,25 @@ def card_label(tool: str) -> str:
     return "🧺 Built portfolio" if tool == "build_portfolio" else "🎯 Target allocation"
 
 
-def turn_cost_line(usage: dict | None) -> str | None:
-    """Tokens for the WHOLE turn, not the final model call.
+def turn_cost_line(usage: dict | None, elapsed_s: float | None = None) -> str | None:
+    """Token usage and elapsed time for the whole turn.
 
     A tool-calling turn is several round trips and each resends the context, so the visible
     answer is a fraction of what the turn cost. Deliberately NOT priced: a per-model rate table
     goes stale the moment the model changes, and counts that are true beat a currency figure
     that quietly is not.
     """
+    seconds = _finite(elapsed_s)
+    timing = f"{seconds:.1f} s elapsed" if seconds is not None else None
     if not usage or "total_tokens" not in usage:
-        return None
+        return timing
     calls = usage.get("model_calls") or 1
-    return (
+    tokens = (
         f"🧮 {usage['total_tokens']:,} tokens this turn "
         f"({usage['input_tokens']:,} in · {usage['output_tokens']:,} out) "
         f"across {calls} model call{'s' if calls != 1 else ''}"
     )
+    return f"{tokens} · {timing}" if timing else tokens
 
 
 def ungrounded_alert(tickers: list[str] | None) -> Alert | None:
@@ -547,7 +550,7 @@ def build_view(artifacts: dict | None) -> TurnView:
     return TurnView(
         alerts=tuple(alerts),
         cards=tuple(cards),
-        cost=turn_cost_line(artifacts.get("usage")),
+        cost=turn_cost_line(artifacts.get("usage"), artifacts.get("elapsed_s")),
         sources=dedupe_sources(artifacts.get("sources")),
     )
 
