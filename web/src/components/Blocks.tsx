@@ -130,7 +130,15 @@ function MatrixBlock({ block }: { block: Extract<Block, { kind: "matrix" }> }) {
             // types are narrower than the library; the code is right.
           } as unknown as Partial<Plotly.PlotData>,
         ]}
-        layout={{ title: { text: block.title }, height: 300, margin: { t: 40, b: 0, l: 0, r: 0 } }}
+        // Room for the ticker labels on both axes, and the first row drawn at the TOP: Plotly's
+        // default puts row 0 at the bottom, which put the 1.00 self-correlations on the
+        // anti-diagonal and, with no axis labels, made a correct matrix look wrong.
+        layout={{
+          title: { text: block.title },
+          height: 300,
+          margin: { t: 40, b: 60, l: 80, r: 0 },
+          yaxis: { autorange: "reversed" },
+        }}
         config={{ displayModeBar: false }}
         style={{ width: "100%" }}
       />

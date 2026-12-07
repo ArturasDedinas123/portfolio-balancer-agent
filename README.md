@@ -9,6 +9,8 @@ Ask *"I'm 35, retiring in 25 years, comfortable with volatility — what should 
 returns an asset-class split, candidate funds with their costs, and a rebalancing rule — every
 number traceable to a tool, a versioned policy table, or a cited source.
 
+![The React frontend answering an allocation question: the saved investor profile in the sidebar, a 95/5 equity-bond target allocation with candidate funds and their costs, the policy disclosure, and the token count for the turn](docs/screenshot-allocation.png)
+
 > ⚠️ **Not financial advice.** Educational project. The allocation percentages are this
 > application's own *illustrative* policy, not investment research, and the app says so beside
 > every figure the allocation tool produces.
@@ -23,7 +25,7 @@ about funds but refused allocation questions; [Since v1](#since-v1) lists what c
 - **Two frontends over one view-model:** Streamlit, and React + TypeScript on FastAPI with
   server-sent events
 - **Evaluated, not just tested:** DeepEval faithfulness checks, a 12-case acceptance suite run
-  against ten models (local and hosted), and 500+ offline tests
+  against ten models (local and hosted), and 800+ offline Python and TypeScript tests
 - **Guardrails:** a ticker-grounding check that catches invented funds, an input screen, rate
   limiting, and output caps
 - **Runs fully local** with Ollama, or on hosted models through OpenRouter

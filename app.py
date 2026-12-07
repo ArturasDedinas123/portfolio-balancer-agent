@@ -199,7 +199,12 @@ def _render_tool_result(tr: dict, key: str, show_provenance: bool = True) -> Non
                     text=result["correlation"], texttemplate="%{text:.2f}", showscale=False,
                 )
             )
-            heat.update_layout(title="Correlation", height=300, margin=dict(t=40, b=0, l=0, r=0))
+            # Label room on both axes, and row 0 at the top so self-correlations sit on the
+            # main diagonal (Plotly draws row 0 at the bottom by default).
+            heat.update_layout(
+                title="Correlation", height=300, margin=dict(t=40, b=60, l=80, r=0),
+                yaxis=dict(autorange="reversed"),
+            )
             st.plotly_chart(heat, width="stretch", key=f"{key}_heat")
         st.table(_metrics_table(result))
         st.caption(result.get("assumptions", ""))
