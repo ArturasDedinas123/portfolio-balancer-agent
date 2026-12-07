@@ -61,4 +61,5 @@ details summary { cursor: pointer; font-size: .87rem; }
 @media (max-width: 900px) { .layout { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); } }
 
 .block-chart { width: 100%; }
+.block-chart + .block-chart { margin-top: .75rem; }
 .card { width: 100%; }

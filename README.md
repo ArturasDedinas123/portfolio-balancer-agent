@@ -124,6 +124,10 @@ make test-parity              # ~74k-case differential sweep of the weight arith
 | **Engineering** | LangGraph agent, typed state, structured tool errors, input validation, rate limiting, timeouts, and an output cap on **both** providers — cost control on the hosted one, and on the local one the only thing that can stop a runaway generation at all, since a timeout bounds the client rather than the server (see `src/config.py`). |
 | **Documentation** | This file · [`docs/evaluation.md`](docs/evaluation.md) · [`docs/models.md`](docs/models.md) · [`BUGS.md`](BUGS.md) · raw evaluation artifacts in [`results/`](results/) |
 
+A 50/50 portfolio built in the sidebar and sent to the agent with **Analyze portfolio**:
+
+![Portfolio analysis in the React frontend: two funds weighted 50/50 in the sidebar basket, an allocation pie, a correlation heatmap, historical return, volatility, Sharpe ratio and drawdown, and a note that the window was shortened to the 93 months both funds share](docs/screenshot-portfolio.png)
+
 ---
 
 ## How it works
