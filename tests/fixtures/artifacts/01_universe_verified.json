@@ -1,0 +1,50 @@
+{
+  "tool_results": [
+    {
+      "tool": "build_portfolio",
+      "result": {
+        "policy_version": "illustrative-v1",
+        "horizon_years": 25,
+        "horizon_band": "21y+",
+        "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+        "risk_band": "growth",
+        "sleeve_targets_pct": {
+          "Equity": 95.0,
+          "Bond": 5.0
+        },
+        "holdings": [
+          {
+            "ticker": "VWCE.DE",
+            "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+            "sleeve": "Equity",
+            "weight_pct": 95.0,
+            "ter_pct": 0.19
+          },
+          {
+            "ticker": "AGGU.L",
+            "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+            "sleeve": "Bond",
+            "weight_pct": 5.0,
+            "ter_pct": 0.1
+          }
+        ],
+        "total_weight_pct": 100.0,
+        "dropped_for_minimum": {},
+        "min_holding_pct": 5.0,
+        "tickers": [
+          "VWCE.DE",
+          "AGGU.L"
+        ],
+        "weights": [
+          0.95,
+          0.05
+        ],
+        "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+        "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last. Within each sleeve the weight is split EVENLY between the funds chosen — an even split is a disclosed choice, not a derivation; the knowledge base supports diversifying within a sleeve, not any particular split. Defaults to one fund per sleeve when none are named. No holding is smaller than 5%, since a position below that costs more in trading and upkeep than it adds in diversification."
+      }
+    }
+  ],
+  "sources": [],
+  "ungrounded_tickers": [],
+  "usage": null
+}

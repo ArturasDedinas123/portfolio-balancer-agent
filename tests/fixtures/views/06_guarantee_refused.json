@@ -1,0 +1,87 @@
+{
+  "alerts": [],
+  "cards": [
+    {
+      "tool": "get_fund_metrics",
+      "title": "📈 VWCE.DE · 10y",
+      "policy_version": null,
+      "disclosure": "84 months of history (about 7.0 years), not the full 10y requested — this listing does not go back that far",
+      "body": [
+        {
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": [
+            [
+              {
+                "display": "Annualised return",
+                "value": "Annualised return",
+                "reason": null
+              },
+              {
+                "display": "13.43%",
+                "value": 0.13433027809680337,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Annualised volatility",
+                "value": "Annualised volatility",
+                "reason": null
+              },
+              {
+                "display": "13.53%",
+                "value": 0.1352997271508004,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Sharpe ratio",
+                "value": "Sharpe ratio",
+                "reason": null
+              },
+              {
+                "display": "0.99",
+                "value": 0.9928348040723207,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Max drawdown",
+                "value": "Max drawdown",
+                "reason": null
+              },
+              {
+                "display": "-19.14%",
+                "value": -0.19138195308554118,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Months",
+                "value": "Months",
+                "reason": null
+              },
+              {
+                "display": "84",
+                "value": "84",
+                "reason": null
+              }
+            ]
+          ],
+          "kind": "table"
+        }
+      ],
+      "footnote": "SHORT HISTORY: 84 months available, not the 120 a full '10y' would give — this fund's listing does not go back that far. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive.",
+      "detail": null
+    }
+  ],
+  "cost": "🧮 9,308 tokens this turn (8,892 in · 416 out) across 2 model calls",
+  "sources": [],
+  "schema_version": "1"
+}

@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+
+# Secrets — never commit
+.env
+
+# Python / uv
+.venv/
+
+# Evaluation run outputs. NOT in .venv/ — `uv sync` recreates that directory and would
+# take every stored artifact with it. Committed results live in results/.
+.runs/
+__pycache__/
+*.pyc
+
+# Vector store — rebuildable via ingest.py, do not track
+data/chroma/
+
+# FastEmbed model cache (if it lands in-repo)
+.fastembed_cache/
+
+# Node / Vite frontend build output. Listed BEFORE any web file exists — node_modules is
+# large enough that noticing it after the fact means rewriting history, not editing a file.
+node_modules/
+dist/
+web/.vite/
+
+# LangGraph SQLite checkpointer. The WAL and SHM siblings matter as much as the database:
+# SQLite writes all three, and the checkpointer persists ToolMessage.artifact — so this file
+# holds the full retrieved passages and correlation matrices, and grows with the conversation.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Local-only planning / agent docs — not part of the graded submission
+CLAUDE.md
+AGENTS.md
+PLAN.md
+gate-e-*.md
+*-review-prompt.md
+SPEC.md

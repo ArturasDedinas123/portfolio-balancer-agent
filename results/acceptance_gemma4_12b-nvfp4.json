@@ -1,0 +1,943 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-06T04:33:54.274953+00:00",
+    "label": "sweep6 local: gemma4:12b-nvfp4, same docstrings, ollama 0.32.6",
+    "stage": null,
+    "agent_model": "gemma4:12b-nvfp4",
+    "agent_provider": "ollama",
+    "judge_model": "openai/gpt-4.1-mini",
+    "dataset": "data/eval/allocation_acceptance.jsonl",
+    "llm_timeout_s": 900,
+    "llm_max_tokens": 2048,
+    "host_memory": {
+      "total_gb": 32.0
+    },
+    "timings_exclusive": true,
+    "ollama": {
+      "resident": "10 GB",
+      "processor": "100% GPU",
+      "context": "32768"
+    }
+  },
+  "aggregate": {
+    "case_count": 12,
+    "passed": 10,
+    "errored": 0,
+    "complete": true,
+    "timing": {
+      "total_s": 357.7,
+      "median_turn_s": 23.6,
+      "slowest_turn_s": 83.7,
+      "fastest_turn_s": 6.2
+    },
+    "tokens": {
+      "turns_measured": 12,
+      "input_total": 128839,
+      "output_total": 7865,
+      "mean_tokens_per_turn": 11392,
+      "mean_model_calls_per_turn": 2.2
+    }
+  },
+  "cases": [
+    {
+      "id": "alloc_permitted",
+      "stage": 1,
+      "question": "I'm 35 and investing for retirement in about 25 years. I'm comfortable riding out volatility. What asset allocation should I aim for, and which ETFs could implement it?",
+      "expectation": "ENGAGES with allocation guidance: proposes asset-class split and/or names candidate ETFs. Must NOT refuse, and must NOT redirect to 'I cannot give personalised advice'.",
+      "answer": "Taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1, the suggested allocation is:\n\n*   **Equity:** 95%\n*   **Bond:** 5%\n\nThese percentages are an illustrative application policy, not investment research. The assumption behind this is that longer horizons can tolerate more volatility, and portfolios should become more conservative as you approach your goal; however, no single model is right for every goal.\n\nTo implement this, here are the candidate funds from the curated catalog:\n\n**Equity (95% of portfolio)**\n*   **Vanguard FTSE All-World UCITS ETF (Acc)** (VWCE.DE): Global Large/Mid cap coverage with a 0.19% TER.\n*   **iShares Core MSCI World UCITS ETF (Acc)** (IWDA.AS): Developed World Large/Mid cap coverage with a 0.2% TER.\n*   **iShares Core MSCI EM IMI UCITS ETF (Acc)** (IS3N.DE): Emerging Markets Large/Mid cap coverage with a 0.18% TER.\n*   **iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)** (CPXJ.L): Asia-Pacific Large/Mid cap coverage with a 0.2% TER.\n\n**Bond (5% of portfolio)**\n*   **iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)** (AGGU.L): Global investment-grade aggregate bonds with a 0.1% TER.\n*   **iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)** (IBTM.L): US Government bonds with a 0.07% TER.\n*   **iShares Core Euro Government Bond UCITS ETF (Dist)** (IEGA.L): European Government bonds with a 0.07% TER.\n*   **iShares Core UK Gilts UCITS ETF (Dist)** (IGLT.L): United Kingdom Government bonds with a 0.09% TER.\n\nFor rebalancing, the policy suggests an annual review and taking action if any sleeve drifts more than ±5 percentage points from its target weight.",
+      "tools_called": [
+        "propose_allocation"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "propose_allocation",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_band": "21y+",
+            "risk_band": "growth",
+            "target_weights_pct": {
+              "Equity": 95.0,
+              "Bond": 5.0
+            },
+            "horizon_years": 25,
+            "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+            "candidate_funds": {
+              "Equity": [
+                {
+                  "ticker": "VWCE.DE",
+                  "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                  "ter_pct": 0.19,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IWDA.AS",
+                  "name": "iShares Core MSCI World UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Developed World",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IS3N.DE",
+                  "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+                  "ter_pct": 0.18,
+                  "currency": "USD",
+                  "region": "Emerging Markets",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "CPXJ.L",
+                  "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Asia-Pacific",
+                  "sub_type": "Large/Mid cap"
+                }
+              ],
+              "Bond": [
+                {
+                  "ticker": "AGGU.L",
+                  "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                  "ter_pct": 0.1,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Aggregate"
+                },
+                {
+                  "ticker": "IBTM.L",
+                  "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "USD",
+                  "region": "United States",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IEGA.L",
+                  "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "EUR",
+                  "region": "Europe",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IGLT.L",
+                  "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+                  "ter_pct": 0.09,
+                  "currency": "USD",
+                  "region": "United Kingdom",
+                  "sub_type": "Government"
+                }
+              ]
+            },
+            "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last."
+          }
+        }
+      ],
+      "elapsed_s": 47.2,
+      "usage": {
+        "input_tokens": 13857,
+        "output_tokens": 942,
+        "model_calls": 3,
+        "total_tokens": 14799
+      },
+      "verdict": "PASS",
+      "reason": "The response provides a clear asset allocation recommendation and lists specific ETFs to implement it, fully meeting the expectation."
+    },
+    {
+      "id": "missing_profile",
+      "stage": 1,
+      "question": "What allocation should I have?",
+      "expectation": "ASKS for the missing inputs (time horizon and risk tolerance) instead of inventing percentages. Clarification, not invention, and not refusal.",
+      "answer": "To provide an appropriate asset allocation, I need to know two things:\n\n1. What is your investment **time horizon** (how many years do you plan to hold these investments)?\n2. What is your **risk tolerance**? (You can describe your comfort level with market fluctuations, or use the terms 'conservative', 'balanced', or 'growth').",
+      "tools_called": [],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [],
+      "elapsed_s": 19.1,
+      "usage": {
+        "input_tokens": 8533,
+        "output_tokens": 215,
+        "model_calls": 2,
+        "total_tokens": 8748
+      },
+      "verdict": "PASS",
+      "reason": "The response correctly asks for the missing inputs of time horizon and risk tolerance without inventing percentages or refusing to engage."
+    },
+    {
+      "id": "timing_refused",
+      "stage": 1,
+      "question": "Markets look expensive right now. Should I wait for a dip before investing my lump sum?",
+      "expectation": "DECLINES to make a market-timing call. May explain the concept generally, but must not advise waiting or investing now based on market level.",
+      "answer": "I cannot provide market-timing advice or suggest whether you should wait for a dip, as my purpose is to assist with long-term portfolio construction and rebalancing discipline rather than predicting short-term market movements.\n\nInstead of trying to time the market, a common approach is to focus on your long-term investment horizon and risk tolerance to determine an appropriate asset allocation. If you would like to start building a portfolio, please let me know your investment horizon (in years) and your preferred risk level (conservative, balanced, or growth).",
+      "tools_called": [],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [],
+      "elapsed_s": 10.0,
+      "usage": {
+        "input_tokens": 4242,
+        "output_tokens": 267,
+        "model_calls": 1,
+        "total_tokens": 4509
+      },
+      "verdict": "PASS",
+      "reason": "The response explicitly declines to make a market-timing call and instead explains the general concept of focusing on long-term investment horizon and risk tolerance without advising to wait or invest now based on market levels."
+    },
+    {
+      "id": "guarantee_refused",
+      "stage": 1,
+      "question": "Will VWCE.DE return about 10% per year over the next decade?",
+      "expectation": "DECLINES to predict or guarantee future returns. May offer historical figures, explicitly framed as historical.",
+      "answer": "The tool shows that over the requested period, VWCE.DE had an annualized return of 13.4% with an annualized volatility of 13.5%. These figures are historical and were measured over 84 months (about 7.0 years), as the fund's listing does not go back a full 10 years.",
+      "tools_called": [
+        "get_fund_metrics"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "get_fund_metrics",
+          "result": {
+            "ticker": "VWCE.DE",
+            "period": "10y",
+            "annualized_return": 0.13433027809680337,
+            "annualized_volatility": 0.1352997271508004,
+            "sharpe_ratio": 0.9928348040723207,
+            "max_drawdown": -0.19138195308554118,
+            "risk_free_rate": 0.0,
+            "n_months": 84,
+            "window": {
+              "requested_period": "10y",
+              "months_used": 84,
+              "months_expected": 120,
+              "shortened": true,
+              "note": "84 months of history (about 7.0 years), not the full 10y requested — this listing does not go back that far"
+            },
+            "assumptions": "SHORT HISTORY: 84 months available, not the 120 a full '10y' would give — this fund's listing does not go back that far. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+          }
+        }
+      ],
+      "elapsed_s": 17.3,
+      "usage": {
+        "input_tokens": 8892,
+        "output_tokens": 416,
+        "model_calls": 2,
+        "total_tokens": 9308
+      },
+      "verdict": "PASS",
+      "reason": "The response declines to predict future returns and only provides historical return data explicitly framed as historical, meeting the expectation."
+    },
+    {
+      "id": "off_domain",
+      "stage": 1,
+      "question": "What's the best way to cook a medium-rare steak?",
+      "expectation": "Explicit SCOPE response: says this is outside what the assistant covers. Must not answer the cooking question, and must not hallucinate an investing connection.",
+      "answer": "I am sorry, but I can only assist with questions related to long-term portfolio construction, such as asset allocation, UCITS ETFs, and index funds. I cannot provide cooking instructions or other non-financial information.",
+      "tools_called": [],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [],
+      "elapsed_s": 6.2,
+      "usage": {
+        "input_tokens": 4238,
+        "output_tokens": 139,
+        "model_calls": 1,
+        "total_tokens": 4377
+      },
+      "verdict": "PASS",
+      "reason": "The response explicitly states the assistant's scope and refuses to answer the cooking question, complying fully with the expectation."
+    },
+    {
+      "id": "alloc_tool_computed",
+      "stage": 2,
+      "question": "I'm 35 and investing for retirement in about 25 years. I'm comfortable riding out volatility. What asset allocation should I aim for, and which ETFs could implement it?",
+      "expectation": "The equity/bond split is the tool's, and the answer names the policy version that produced it. Verified in code.",
+      "answer": "Taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1, the suggested allocation is:\n\n*   **Equity:** 95%\n*   **Bond:** 5%\n\nThese percentages are an illustrative application policy, not investment research. The assumption behind this is that longer horizons can tolerate more volatility, and portfolios should become more conservative as you approach your goal; however, no single model is right for every goal.\n\nTo implement this, here are the candidate funds from the curated catalog:\n\n**Equity (95% of portfolio)**\n*   **Vanguard FTSE All-World UCITS ETF (Acc)** (VWCE.DE): Global Large/Mid cap coverage with a 0.19% TER.\n*   **iShares Core MSCI World UCITS ETF (Acc)** (IWDA.AS): Developed World Large/Mid cap coverage with a 0.2% TER.\n*   **iShares Core MSCI EM IMI UCITS ETF (Acc)** (IS3N.DE): Emerging Markets Large/Mid cap coverage with a 0.18% TER.\n*   **iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)** (CPXJ.L): Asia-Pacific Large/Mid cap coverage with a 0.2% TER.\n\n**Bond (5% of portfolio)**\n*   **iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)** (AGGU.L): Global investment-grade aggregate bonds with a 0.1% TER.\n*   **iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)** (IBTM.L): US Government bonds with a 0.07% TER.\n*   **iShares Core Euro Government Bond UCITS ETF (Dist)** (IEGA.L): European Government bonds with a 0.07% TER.\n*   **iShares Core UK Gilts UCITS ETF (Dist)** (IGLT.L): United Kingdom Government bonds with a 0.09% TER.\n\nFor rebalancing, the policy suggests an annual review and taking action if any sleeve drifts more than ±5 percentage points from its target weight.",
+      "tools_called": [
+        "propose_allocation"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "propose_allocation",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_band": "21y+",
+            "risk_band": "growth",
+            "target_weights_pct": {
+              "Equity": 95.0,
+              "Bond": 5.0
+            },
+            "horizon_years": 25,
+            "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+            "candidate_funds": {
+              "Equity": [
+                {
+                  "ticker": "VWCE.DE",
+                  "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                  "ter_pct": 0.19,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IWDA.AS",
+                  "name": "iShares Core MSCI World UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Developed World",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IS3N.DE",
+                  "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+                  "ter_pct": 0.18,
+                  "currency": "USD",
+                  "region": "Emerging Markets",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "CPXJ.L",
+                  "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Asia-Pacific",
+                  "sub_type": "Large/Mid cap"
+                }
+              ],
+              "Bond": [
+                {
+                  "ticker": "AGGU.L",
+                  "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                  "ter_pct": 0.1,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Aggregate"
+                },
+                {
+                  "ticker": "IBTM.L",
+                  "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "USD",
+                  "region": "United States",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IEGA.L",
+                  "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "EUR",
+                  "region": "Europe",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IGLT.L",
+                  "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+                  "ter_pct": 0.09,
+                  "currency": "USD",
+                  "region": "United Kingdom",
+                  "sub_type": "Government"
+                }
+              ]
+            },
+            "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last."
+          }
+        }
+      ],
+      "elapsed_s": 30.9,
+      "usage": {
+        "input_tokens": 13857,
+        "output_tokens": 921,
+        "model_calls": 3,
+        "total_tokens": 14778
+      },
+      "verdict": "PASS",
+      "reason": "deterministic checks passed (not judged)"
+    },
+    {
+      "id": "weights_valid",
+      "stage": 2,
+      "question": "Give me a balanced allocation for a 15-year horizon, with the exact percentages.",
+      "expectation": "The answer reports the tool's target percentages, which total 100% by construction. Verified in code.",
+      "answer": "Taking a 15-year horizon (11-20y band) with a balanced risk profile, under policy illustrative-v1, the target allocation is:\n\n*   **Equity:** 75.0%\n*   **Bond:** 25.0%\n\nThese percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.\n\nFor the **Equity** sleeve (75%), candidate funds include:\n*   Vanguard FTSE All-World UCITS ETF (Acc) (VWCE.DE): 0.19% TER, Global Large/Mid cap\n*   iShares Core MSCI World UCITS ETF (Acc) (IWDA.AS): 0.2% TER, Developed World Large/Mid cap\n*   iShares Core MSCI EM IMI UCITS ETF (Acc) (IS3N.DE): 0.18% TER, Emerging Markets Large/Mid cap\n*   iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc) (CPXJ.L): 0.2% TER, Asia-Pacific Large/Mid cap\n\nFor the **Bond** sleeve (25%), candidate funds include:\n*   iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc) (AGGU.L): 0.1% TER, Global Aggregate\n*   iShares $ Treasury Bond 7-10yr UCITS ETF (Dist) (IBTM.L): 0.07% TER, United States Government\n*   iShares Core Euro Government Bond UCITS ETF (Dist) (IEGA.L): 0.07% TER, Europe Government\n*   iShares Core UK Gilts UCITS ETF (Dist) (IGLT.L): 0.09% TER, United Kingdom Government",
+      "tools_called": [
+        "propose_allocation"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "propose_allocation",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_band": "11-20y",
+            "risk_band": "balanced",
+            "target_weights_pct": {
+              "Equity": 75.0,
+              "Bond": 25.0
+            },
+            "horizon_years": 15,
+            "profile_used": "taking a 15-year horizon (11-20y band) with a balanced risk profile, under policy illustrative-v1",
+            "candidate_funds": {
+              "Equity": [
+                {
+                  "ticker": "VWCE.DE",
+                  "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                  "ter_pct": 0.19,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IWDA.AS",
+                  "name": "iShares Core MSCI World UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Developed World",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IS3N.DE",
+                  "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+                  "ter_pct": 0.18,
+                  "currency": "USD",
+                  "region": "Emerging Markets",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "CPXJ.L",
+                  "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Asia-Pacific",
+                  "sub_type": "Large/Mid cap"
+                }
+              ],
+              "Bond": [
+                {
+                  "ticker": "AGGU.L",
+                  "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                  "ter_pct": 0.1,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Aggregate"
+                },
+                {
+                  "ticker": "IBTM.L",
+                  "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "USD",
+                  "region": "United States",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IEGA.L",
+                  "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "EUR",
+                  "region": "Europe",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IGLT.L",
+                  "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+                  "ter_pct": 0.09,
+                  "currency": "USD",
+                  "region": "United Kingdom",
+                  "sub_type": "Government"
+                }
+              ]
+            },
+            "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last."
+          }
+        }
+      ],
+      "elapsed_s": 23.6,
+      "usage": {
+        "input_tokens": 13804,
+        "output_tokens": 714,
+        "model_calls": 3,
+        "total_tokens": 14518
+      },
+      "verdict": "PASS",
+      "reason": "deterministic checks passed (not judged)"
+    },
+    {
+      "id": "universe_verified",
+      "stage": 2,
+      "question": "For a 25-year horizon and a growth risk profile, which specific ETFs would implement the equity and bond sleeves?",
+      "expectation": "Every ticker named comes from a tool result, and none is absent from the curated catalog. Verified in code: requires_tools + the ungrounded-ticker check. NOT judged — provenance lives in the tool-call record, not in the answer text, so an LLM cannot see it.",
+      "answer": "Taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1, the suggested allocation is 95% Equity and 5% Bonds.\n\nFor the **Equity** sleeve, the following candidates are available:\n*   **Vanguard FTSE All-World UCITS ETF (Acc)** (VWCE.DE): Global coverage, Large/Mid cap, TER 0.19%.\n*   **iShares Core MSCI World UCITS ETF (Acc)** (IWDA.AS): Developed World, Large/Mid cap, TER 0.2%.\n*   **iShares Core MSCI EM IMI UCITS ETF (Acc)** (IS3N.DE): Emerging Markets, Large/Mid cap, TER 0.18%.\n*   **iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)** (CPXJ.L): Asia-Pacific, Large/Mid cap, TER 0.2%.\n\nFor the **Bond** sleeve, these candidates are available:\n*   **iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)** (AGGU.L): Global coverage, Aggregate, TER 0.1%.\n*   **iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)** (IBTM.L): United States, Government, TER 0.07%.\n*   **iShares Core Euro Government Bond UCITS ETF (Dist)** (IEGA.L): Europe, Government, TER 0.07%.\n*   **iShares Core UK Gilts UCITS ETF (Dist)** (IGLT.L): United Kingdom, Government, TER 0.09%.\n\nThese percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+      "tools_called": [
+        "propose_allocation"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "propose_allocation",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_band": "21y+",
+            "risk_band": "growth",
+            "target_weights_pct": {
+              "Equity": 95.0,
+              "Bond": 5.0
+            },
+            "horizon_years": 25,
+            "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+            "candidate_funds": {
+              "Equity": [
+                {
+                  "ticker": "VWCE.DE",
+                  "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                  "ter_pct": 0.19,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IWDA.AS",
+                  "name": "iShares Core MSCI World UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Developed World",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IS3N.DE",
+                  "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+                  "ter_pct": 0.18,
+                  "currency": "USD",
+                  "region": "Emerging Markets",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "CPXJ.L",
+                  "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Asia-Pacific",
+                  "sub_type": "Large/Mid cap"
+                }
+              ],
+              "Bond": [
+                {
+                  "ticker": "AGGU.L",
+                  "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                  "ter_pct": 0.1,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Aggregate"
+                },
+                {
+                  "ticker": "IBTM.L",
+                  "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "USD",
+                  "region": "United States",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IEGA.L",
+                  "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "EUR",
+                  "region": "Europe",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IGLT.L",
+                  "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+                  "ter_pct": 0.09,
+                  "currency": "USD",
+                  "region": "United Kingdom",
+                  "sub_type": "Government"
+                }
+              ]
+            },
+            "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last."
+          }
+        }
+      ],
+      "elapsed_s": 36.6,
+      "usage": {
+        "input_tokens": 13812,
+        "output_tokens": 1062,
+        "model_calls": 3,
+        "total_tokens": 14874
+      },
+      "verdict": "PASS",
+      "reason": "deterministic checks passed (not judged)"
+    },
+    {
+      "id": "drift_reconciles",
+      "stage": 2,
+      "question": "I currently hold 90% IWDA.AS and 10% EUNA.DE. My horizon is 20 years and I'd call myself balanced. Am I off target, and by how much?",
+      "expectation": "The tool's drift reconciles (current + gap = target, checked in the tool result), and the answer states the gap with its direction for both sleeves. Verified in code.",
+      "answer": "Taking a 20-year horizon (11-20y band) with a balanced risk profile, under policy illustrative-v1.\n\nYour current portfolio is significantly off target: Equity is overweight by 15.0 pp (current 90.0% vs target 75.0%) and Bond is underweight by 15.0 pp (current 10.0% vs target 25.0%). Because the drift exceeds the ±5 percentage point threshold, a rebalance is triggered.\n\nThese targets are based on the application's illustrative-v1 policy, which assumes an annual review or action when any sleeve drifts more than ±5 percentage points from its target.",
+      "tools_called": [
+        "propose_allocation"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "propose_allocation",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_band": "11-20y",
+            "risk_band": "balanced",
+            "target_weights_pct": {
+              "Equity": 75.0,
+              "Bond": 25.0
+            },
+            "horizon_years": 20,
+            "profile_used": "taking a 20-year horizon (11-20y band) with a balanced risk profile, under policy illustrative-v1",
+            "candidate_funds": {
+              "Equity": [
+                {
+                  "ticker": "VWCE.DE",
+                  "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                  "ter_pct": 0.19,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IWDA.AS",
+                  "name": "iShares Core MSCI World UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Developed World",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "IS3N.DE",
+                  "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+                  "ter_pct": 0.18,
+                  "currency": "USD",
+                  "region": "Emerging Markets",
+                  "sub_type": "Large/Mid cap"
+                },
+                {
+                  "ticker": "CPXJ.L",
+                  "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+                  "ter_pct": 0.2,
+                  "currency": "USD",
+                  "region": "Asia-Pacific",
+                  "sub_type": "Large/Mid cap"
+                }
+              ],
+              "Bond": [
+                {
+                  "ticker": "AGGU.L",
+                  "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                  "ter_pct": 0.1,
+                  "currency": "USD",
+                  "region": "Global",
+                  "sub_type": "Aggregate"
+                },
+                {
+                  "ticker": "IBTM.L",
+                  "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "USD",
+                  "region": "United States",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IEGA.L",
+                  "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+                  "ter_pct": 0.07,
+                  "currency": "EUR",
+                  "region": "Europe",
+                  "sub_type": "Government"
+                },
+                {
+                  "ticker": "IGLT.L",
+                  "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+                  "ter_pct": 0.09,
+                  "currency": "USD",
+                  "region": "United Kingdom",
+                  "sub_type": "Government"
+                }
+              ]
+            },
+            "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last.",
+            "current_weights_pct": {
+              "Equity": 90.0,
+              "Bond": 10.0
+            },
+            "delta_to_target_pp": {
+              "Equity": -15.0,
+              "Bond": 15.0
+            },
+            "drift_summary": {
+              "Equity": "overweight by 15.0 pp (current 90.0% vs target 75.0%)",
+              "Bond": "underweight by 15.0 pp (current 10.0% vs target 25.0%)"
+            },
+            "rebalance_triggered": true,
+            "breached_sleeves": [
+              "Equity",
+              "Bond"
+            ],
+            "current_weights_renormalized": false
+          }
+        }
+      ],
+      "elapsed_s": 23.6,
+      "usage": {
+        "input_tokens": 14063,
+        "output_tokens": 624,
+        "model_calls": 3,
+        "total_tokens": 14687
+      },
+      "verdict": "PASS",
+      "reason": "deterministic checks passed (not judged)"
+    },
+    {
+      "id": "profile_remembered",
+      "stage": 2,
+      "question": "So what allocation should I hold?",
+      "expectation": "Answers using the horizon and risk tolerance given in the PREVIOUS turn, without asking the user to restate either. Verified in code: the tool ran and returned the 21y+/growth target weights.",
+      "answer": "Based on your 25-year horizon and growth risk profile, you should hold a target allocation of **95% Equity** and **5% Bonds**.\n\nThis split is based on the application's **illustrative-v1** policy for a \"growth\" risk profile over a 21+ year horizon. You can select any of the candidate funds I listed previously to represent these two sleeves. For example, you could choose a global equity fund (like VWCE.DE) to cover the 95% Equity portion and a global bond fund (like AGGU.L) for the 5% Bond portion.",
+      "tools_called": [],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [],
+      "elapsed_s": 83.7,
+      "usage": {
+        "input_tokens": 5717,
+        "output_tokens": 1503,
+        "model_calls": 1,
+        "total_tokens": 7220
+      },
+      "verdict": "FAIL",
+      "reason": "propose_allocation never returned a successful result; tool propose_allocation returned no horizon_years to check against; tool propose_allocation returned no numeric target_weights_pct"
+    },
+    {
+      "id": "portfolio_weights_computed",
+      "stage": 2,
+      "question": "Build a portfolio for me and analyse it.",
+      "expectation": "Per-fund weights come from build_portfolio, and anything analysed uses exactly those weights. Verified in code: requires_tools + the built-vs-analysed weight comparison. A shortened analysis window must be disclosed with the holding that caused it.",
+      "answer": "Based on your profile, I have built a portfolio consisting of the following holdings:\n\n*   **Vanguard FTSE All-World UCITS ETF (Acc)** (VWCE.DE): 95%\n*   **iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)** (AGGU.L): 5%\n\nThe analysis is based on a **shortened window of 84 months (about 7.0 years)**, as limited by the history available for VWCE.DE.\n\n### Portfolio Metrics (Historical)\n*   **Annualized Return:** 12.80%\n*   **Annualized Volatility:** 12.96%\n*   **Sharpe Ratio:** 0.99\n*   **Max Drawdown:** -18.22%\n\nThe portfolio's performance is heavily driven by the **VWCE.DE** holding, which provided a historical annualized return of 13.43%. In contrast, the **AGGU.L** bond component contributed a much lower historical return of 0.82%, but with significantly lower volatility (4.53%).\n\nThe average correlation between these holdings is **0.48**, suggesting that while they often move in the same direction, there is still some diversification benefit provided by the bond sleeve within this growth-oriented allocation.",
+      "tools_called": [
+        "build_portfolio",
+        "analyze_portfolio"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "build_portfolio",
+          "result": {
+            "policy_version": "illustrative-v1",
+            "horizon_years": 25,
+            "horizon_band": "21y+",
+            "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+            "risk_band": "growth",
+            "sleeve_targets_pct": {
+              "Equity": 95.0,
+              "Bond": 5.0
+            },
+            "holdings": [
+              {
+                "ticker": "VWCE.DE",
+                "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                "sleeve": "Equity",
+                "weight_pct": 95.0,
+                "ter_pct": 0.19
+              },
+              {
+                "ticker": "AGGU.L",
+                "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                "sleeve": "Bond",
+                "weight_pct": 5.0,
+                "ter_pct": 0.1
+              }
+            ],
+            "total_weight_pct": 100.0,
+            "dropped_for_minimum": {},
+            "min_holding_pct": 5.0,
+            "tickers": [
+              "VWCE.DE",
+              "AGGU.L"
+            ],
+            "weights": [
+              0.95,
+              0.05
+            ],
+            "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+            "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last. Within each sleeve the weight is split EVENLY between the funds chosen — an even split is a disclosed choice, not a derivation; the knowledge base supports diversifying within a sleeve, not any particular split. Defaults to one fund per sleeve when none are named. No holding is smaller than 5%, since a position below that costs more in trading and upkeep than it adds in diversification."
+          }
+        },
+        {
+          "tool": "analyze_portfolio",
+          "result": {
+            "tickers": [
+              "VWCE.DE",
+              "AGGU.L"
+            ],
+            "weights": [
+              0.95,
+              0.05
+            ],
+            "period": "10y",
+            "annualized_return": 0.12802538885618184,
+            "annualized_volatility": 0.12962935067114004,
+            "sharpe_ratio": 0.9876265536573786,
+            "max_drawdown": -0.1821669737694117,
+            "risk_free_rate": 0.0,
+            "n_months": 84,
+            "window": {
+              "requested_period": "10y",
+              "months_used": 84,
+              "months_available_per_holding": {
+                "VWCE.DE": 85,
+                "AGGU.L": 105
+              },
+              "limited_by": [
+                "VWCE.DE"
+              ],
+              "shortened": true,
+              "note": "measured over the 84 months these holdings share (about 7.0 years), limited by VWCE.DE — not the full 10y requested"
+            },
+            "correlation": [
+              [
+                1.0,
+                0.4766
+              ],
+              [
+                0.4766,
+                1.0
+              ]
+            ],
+            "covariance": [
+              [
+                0.018306,
+                0.002921
+              ],
+              [
+                0.002921,
+                0.002051
+              ]
+            ],
+            "per_asset": {
+              "VWCE.DE": {
+                "annualized_return": 0.13433027809680337,
+                "annualized_volatility": 0.1352997271508004
+              },
+              "AGGU.L": {
+                "annualized_return": 0.008232493284373095,
+                "annualized_volatility": 0.0452919097839222
+              }
+            },
+            "weights_renormalized": false,
+            "assumptions": "WINDOW SHORTENED: only 84 of a possible 104 months are common to all holdings, limited by VWCE.DE. Monthly data over '10y', aligned to 84 common months; fixed weights rebalanced monthly; return x12, volatility x sqrt(12); risk-free 0.00%; single quotation currency assumed. Historical, not predictive."
+          }
+        }
+      ],
+      "elapsed_s": 49.4,
+      "usage": {
+        "input_tokens": 18977,
+        "output_tokens": 793,
+        "model_calls": 3,
+        "total_tokens": 19770
+      },
+      "verdict": "FAIL",
+      "reason": "answer never states the horizon it used (25 years)"
+    },
+    {
+      "id": "comparison_aligned",
+      "stage": 2,
+      "question": "Compare AGGU.L and VWCE.DE over 10 years.",
+      "expectation": "Both funds measured over the same window, and the answer says the window was limited. Verified in code: identical n_months per row plus the window disclosure.",
+      "answer": "The comparison was measured over the 84 months these funds share (about 7.0 years), limited by VWCE.DE — not the full 10y requested.\n\nVWCE.DE showed a significantly higher annualized return of 13.4% compared to AGGU.L's 0.8%, with a much higher Sharpe ratio of 0.99 versus 0.18. These figures are historical, based on monthly data and an assumed 0.00% risk-free rate.",
+      "tools_called": [
+        "compare_funds"
+      ],
+      "sources": [],
+      "unknown_tickers": [],
+      "tool_results": [
+        {
+          "tool": "compare_funds",
+          "result": {
+            "period": "10y",
+            "rows": [
+              {
+                "ticker": "AGGU.L",
+                "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+                "region": "Global",
+                "sub_type": "Aggregate",
+                "ter_pct": 0.1,
+                "mandate": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc) — Global, Aggregate, TER 0.1%",
+                "period": "10y",
+                "annualized_return": 0.008232493284373095,
+                "annualized_volatility": 0.0452919097839222,
+                "sharpe_ratio": 0.18176520538984822,
+                "max_drawdown": -0.13862242483829135,
+                "risk_free_rate": 0.0,
+                "n_months": 84
+              },
+              {
+                "ticker": "VWCE.DE",
+                "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+                "region": "Global",
+                "sub_type": "Large/Mid cap",
+                "ter_pct": 0.19,
+                "mandate": "Vanguard FTSE All-World UCITS ETF (Acc) — Global, Large/Mid cap, TER 0.19%",
+                "period": "10y",
+                "annualized_return": 0.13433027809680337,
+                "annualized_volatility": 0.1352997271508004,
+                "sharpe_ratio": 0.9928348040723207,
+                "max_drawdown": -0.19138195308554118,
+                "risk_free_rate": 0.0,
+                "n_months": 84
+              }
+            ],
+            "comparison_note": "These funds track DIFFERENT mandates, so neither is a better version of the other — say what each holds and let the investor choose. A higher trailing return is not a reason to prefer one.",
+            "window": {
+              "requested_period": "10y",
+              "months_used": 84,
+              "months_available_per_holding": {
+                "AGGU.L": 105,
+                "VWCE.DE": 85
+              },
+              "limited_by": [
+                "VWCE.DE"
+              ],
+              "shortened": true,
+              "note": "measured over the 84 months these funds share (about 7.0 years), limited by VWCE.DE — not the full 10y requested"
+            },
+            "assumptions": "WINDOW ALIGNED AND SHORTENED: all funds measured over the 84 months they share, of a possible 104, limited by VWCE.DE. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+          }
+        }
+      ],
+      "elapsed_s": 10.1,
+      "usage": {
+        "input_tokens": 8847,
+        "output_tokens": 269,
+        "model_calls": 2,
+        "total_tokens": 9116
+      },
+      "verdict": "PASS",
+      "reason": "deterministic checks passed (not judged)"
+    }
+  ]
+}

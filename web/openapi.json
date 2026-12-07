@@ -1,0 +1,949 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Long-Term Portfolio Balancer API",
+    "description": "HTTP surface over the portfolio agent. Every turn returns view blocks built by the same function Streamlit renders from, so the two frontends cannot disagree.",
+    "version": "1"
+  },
+  "paths": {
+    "/api/session": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "summary": "Create Session",
+        "description": "Mint a conversation id. Server-side, and never treated as authentication.",
+        "operationId": "create_session_api_session_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profile/{thread_id}": {
+      "get": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Read Profile",
+        "operationId": "read_profile_api_profile__thread_id__get",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Thread Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/profile/{thread_id}/clear": {
+      "post": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Clear Profile Endpoint",
+        "description": "The sidebar's Clear button, over HTTP.\n\nDistinct from the agent's `forget_profile` tool: this is the user acting directly, that is\nthe model acting on request. Both null the same state and both record the clearing in the\nthread, because nulling state alone once left the horizon in earlier messages with nothing\nto contradict it (BUG-20).",
+        "operationId": "clear_profile_endpoint_api_profile__thread_id__clear_post",
+        "parameters": [
+          {
+            "name": "thread_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Thread Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/funds": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "List Funds",
+        "description": "The curated catalog, for the sidebar explorer. Static \u2014 no market data is fetched.",
+        "operationId": "list_funds_api_funds_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Fund"
+                  },
+                  "type": "array",
+                  "title": "Response List Funds Api Funds Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Chat",
+        "description": "Run one turn, streaming progress then the answer as Server-Sent Events.\n\nEmits `step` events as tools are called, then exactly one terminal `done` or `error`.\nPayload types are published in the OpenAPI schema for this route, under\n`content['text/event-stream']`.",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events. Zero or more `step` events, then exactly one terminal `done` or `error`. Each frame's `data` is one of the union members below.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "discriminator": {
+                    "mapping": {
+                      "done": "#/components/schemas/DoneEvent",
+                      "error": "#/components/schemas/ErrorEvent",
+                      "step": "#/components/schemas/StepEvent"
+                    },
+                    "propertyName": "type"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/StepEvent"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DoneEvent"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ErrorEvent"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatRequest": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "thread_id",
+          "message"
+        ],
+        "title": "ChatRequest"
+      },
+      "Fund": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "asset_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Class"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "sub_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Type"
+          },
+          "ter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ter"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "isin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isin"
+          },
+          "distribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ticker"
+        ],
+        "title": "Fund"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ProfileResponse": {
+        "properties": {
+          "profile_set": {
+            "type": "boolean",
+            "title": "Profile Set"
+          },
+          "horizon_years": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon Years"
+          },
+          "risk_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Band"
+          },
+          "horizon_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon Band"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profile_set"
+        ],
+        "title": "ProfileResponse"
+      },
+      "SessionResponse": {
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "title": "Thread Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "thread_id"
+        ],
+        "title": "SessionResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Alert": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "severity": {
+            "default": "warning",
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Alert",
+        "type": "object"
+      },
+      "Caption": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "caption",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "Caption",
+        "type": "object"
+      },
+      "Card": {
+        "additionalProperties": false,
+        "description": "One tool result as shown to a reader.\n\n`disclosure` is required and nullable rather than optional: a client cannot construct or\ndestructure a card without confronting whether there is a shortfall to report. That is\nweaker than the Python side, where a frozen dataclass raises at construction, and the\nweakness is why the rendered output is asserted per-card in the web tests.",
+        "properties": {
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "policy_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Policy Version"
+          },
+          "disclosure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disclosure"
+          },
+          "body": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "caption": "#/components/schemas/Caption",
+                  "donut": "#/components/schemas/Donut",
+                  "matrix": "#/components/schemas/Matrix",
+                  "table": "#/components/schemas/Table"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/Caption"
+                },
+                {
+                  "$ref": "#/components/schemas/Table"
+                },
+                {
+                  "$ref": "#/components/schemas/Donut"
+                },
+                {
+                  "$ref": "#/components/schemas/Matrix"
+                }
+              ]
+            },
+            "title": "Body",
+            "type": "array"
+          },
+          "footnote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Footnote"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Detail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "title",
+          "policy_version",
+          "disclosure",
+          "body",
+          "footnote",
+          "detail"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
+      "Cell": {
+        "additionalProperties": false,
+        "description": "One number as displayed, plus why it is absent when it is.\n\n`display` is what both frontends print, computed once in Python so they cannot format\ndifferently. `reason` is the part a glyph cannot carry: `\"n/a\"` and `\"\u2014\"` are disclosures\nin this app, and a client shown only the glyph cannot say which kind of absence it is.",
+        "properties": {
+          "display": {
+            "title": "Display",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
+        "required": [
+          "display"
+        ],
+        "title": "Cell",
+        "type": "object"
+      },
+      "Detail": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "title": "Detail",
+        "type": "object"
+      },
+      "DoneEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "done",
+            "title": "Type",
+            "type": "string"
+          },
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "view": {
+            "$ref": "#/components/schemas/TurnView"
+          }
+        },
+        "required": [
+          "type",
+          "answer",
+          "view"
+        ],
+        "title": "DoneEvent",
+        "type": "object"
+      },
+      "Donut": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "donut",
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/Cell"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "labels",
+          "values"
+        ],
+        "title": "Donut",
+        "type": "object"
+      },
+      "ErrorEvent": {
+        "additionalProperties": false,
+        "description": "A turn that failed. Always the last event, and never a raw traceback.\n\n`retryable` distinguishes \"try again\" from \"top up your key\", because \"temporarily\nunavailable\" sends a user to check their wifi when the real fix is billing.",
+        "properties": {
+          "type": {
+            "const": "error",
+            "title": "Type",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "retryable": {
+            "default": true,
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ],
+        "title": "ErrorEvent",
+        "type": "object"
+      },
+      "Matrix": {
+        "additionalProperties": false,
+        "description": "A correlation matrix, carrying the encoding whose loss changes the reading.\n\nThe fixed domain and the per-cell labels travel with the data because a client that\npicked its own colour scale would let 0.95 look like 0.62 \u2014 and the heatmap exists\nprecisely to show what the averaged scalar destroys (`BUGS.md` LIMIT-2).",
+        "properties": {
+          "kind": {
+            "const": "matrix",
+            "title": "Kind",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Cell"
+              },
+              "type": "array"
+            },
+            "title": "Values",
+            "type": "array"
+          },
+          "scale_min": {
+            "default": -1.0,
+            "title": "Scale Min",
+            "type": "number"
+          },
+          "scale_max": {
+            "default": 1.0,
+            "title": "Scale Max",
+            "type": "number"
+          },
+          "scale_mid": {
+            "default": 0.0,
+            "title": "Scale Mid",
+            "type": "number"
+          },
+          "diverging": {
+            "default": true,
+            "title": "Diverging",
+            "type": "boolean"
+          },
+          "cell_labels": {
+            "default": true,
+            "title": "Cell Labels",
+            "type": "boolean"
+          },
+          "decimals": {
+            "default": 2,
+            "title": "Decimals",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "labels",
+          "values"
+        ],
+        "title": "Matrix",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "snippet": {
+            "title": "Snippet",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "snippet"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "StepEvent": {
+        "additionalProperties": false,
+        "description": "Progress, emitted as each tool is called and returns.\n\n`tool` and `phase` are carried alongside `text` so a client can render its own status\nwithout parsing an English sentence \u2014 the sentence is Streamlit's wording and should not\nbecome an interface.",
+        "properties": {
+          "type": {
+            "const": "step",
+            "title": "Type",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "call",
+              "result"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "phase",
+          "tool",
+          "text"
+        ],
+        "title": "StepEvent",
+        "type": "object"
+      },
+      "Table": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "table",
+            "title": "Kind",
+            "type": "string"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "$ref": "#/components/schemas/Cell"
+              },
+              "type": "array"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "columns",
+          "rows"
+        ],
+        "title": "Table",
+        "type": "object"
+      },
+      "TurnView": {
+        "additionalProperties": false,
+        "description": "Everything one assistant turn renders, in the order it must render.\n\nOrder is contract, not styling: `alerts` come first because a reader about to see an\ninvented ticker needs to know before they read anything else.",
+        "properties": {
+          "alerts": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            },
+            "title": "Alerts",
+            "type": "array"
+          },
+          "cards": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cost"
+          },
+          "sources": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "schema_version": {
+            "default": "1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "title": "TurnView",
+        "type": "object"
+      }
+    }
+  }
+}

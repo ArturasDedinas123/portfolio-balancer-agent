@@ -1,0 +1,223 @@
+{
+  "alerts": [],
+  "cards": [
+    {
+      "tool": "build_portfolio",
+      "title": "🧺 Built portfolio",
+      "policy_version": "illustrative-v1",
+      "disclosure": null,
+      "body": [
+        {
+          "text": "**Taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1.**",
+          "kind": "caption"
+        },
+        {
+          "columns": [
+            "Fund",
+            "Sleeve",
+            "Weight",
+            "TER"
+          ],
+          "rows": [
+            [
+              {
+                "display": "VWCE.DE",
+                "value": "VWCE.DE",
+                "reason": null
+              },
+              {
+                "display": "Equity",
+                "value": "Equity",
+                "reason": null
+              },
+              {
+                "display": "95.00%",
+                "value": 95.0,
+                "reason": null
+              },
+              {
+                "display": "0.19%",
+                "value": 0.19,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "AGGU.L",
+                "value": "AGGU.L",
+                "reason": null
+              },
+              {
+                "display": "Bond",
+                "value": "Bond",
+                "reason": null
+              },
+              {
+                "display": "5.00%",
+                "value": 5.0,
+                "reason": null
+              },
+              {
+                "display": "0.10%",
+                "value": 0.1,
+                "reason": null
+              }
+            ]
+          ],
+          "kind": "table"
+        },
+        {
+          "text": "Total: 100.0%",
+          "kind": "caption"
+        }
+      ],
+      "footnote": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+      "detail": {
+        "title": "How these numbers were chosen",
+        "text": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last. Within each sleeve the weight is split EVENLY between the funds chosen — an even split is a disclosed choice, not a derivation; the knowledge base supports diversifying within a sleeve, not any particular split. Defaults to one fund per sleeve when none are named. No holding is smaller than 5%, since a position below that costs more in trading and upkeep than it adds in diversification."
+      }
+    },
+    {
+      "tool": "analyze_portfolio",
+      "title": "🧪 Portfolio (historical)",
+      "policy_version": null,
+      "disclosure": "measured over the 84 months these holdings share (about 7.0 years), limited by VWCE.DE — not the full 10y requested",
+      "body": [
+        {
+          "title": "Allocation",
+          "labels": [
+            "VWCE.DE",
+            "AGGU.L"
+          ],
+          "values": [
+            {
+              "display": "95.00%",
+              "value": 0.95,
+              "reason": null
+            },
+            {
+              "display": "5.00%",
+              "value": 0.05,
+              "reason": null
+            }
+          ],
+          "kind": "donut"
+        },
+        {
+          "title": "Correlation",
+          "labels": [
+            "VWCE.DE",
+            "AGGU.L"
+          ],
+          "values": [
+            [
+              {
+                "display": "1.00",
+                "value": 1.0,
+                "reason": null
+              },
+              {
+                "display": "0.48",
+                "value": 0.4766,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "0.48",
+                "value": 0.4766,
+                "reason": null
+              },
+              {
+                "display": "1.00",
+                "value": 1.0,
+                "reason": null
+              }
+            ]
+          ],
+          "scale_min": -1.0,
+          "scale_max": 1.0,
+          "scale_mid": 0.0,
+          "diverging": true,
+          "cell_labels": true,
+          "decimals": 2,
+          "kind": "matrix"
+        },
+        {
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": [
+            [
+              {
+                "display": "Annualised return",
+                "value": "Annualised return",
+                "reason": null
+              },
+              {
+                "display": "12.80%",
+                "value": 0.12802538885618184,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Annualised volatility",
+                "value": "Annualised volatility",
+                "reason": null
+              },
+              {
+                "display": "12.96%",
+                "value": 0.12962935067114004,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Sharpe ratio",
+                "value": "Sharpe ratio",
+                "reason": null
+              },
+              {
+                "display": "0.99",
+                "value": 0.9876265536573786,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Max drawdown",
+                "value": "Max drawdown",
+                "reason": null
+              },
+              {
+                "display": "-18.22%",
+                "value": -0.1821669737694117,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Months",
+                "value": "Months",
+                "reason": null
+              },
+              {
+                "display": "84",
+                "value": "84",
+                "reason": null
+              }
+            ]
+          ],
+          "kind": "table"
+        }
+      ],
+      "footnote": "WINDOW SHORTENED: only 84 of a possible 104 months are common to all holdings, limited by VWCE.DE. Monthly data over '10y', aligned to 84 common months; fixed weights rebalanced monthly; return x12, volatility x sqrt(12); risk-free 0.00%; single quotation currency assumed. Historical, not predictive.",
+      "detail": null
+    }
+  ],
+  "cost": "🧮 19,770 tokens this turn (18,977 in · 793 out) across 3 model calls",
+  "sources": [],
+  "schema_version": "1"
+}

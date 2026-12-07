@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    // `vite/client` is what types `import.meta.glob`, which the golden-corpus test
+    // uses. Without it Vitest still ran 58 passing tests over a file that did not
+    // type-check — the exact reason `tsc --noEmit` is a separate gate.
+    "types": ["vitest/globals", "vite/client", "@testing-library/jest-dom"],
+
+    /* Strict is load-bearing here, not hygiene. The generated union is only exhaustive if
+       the compiler enforces it, and `tsc --noEmit` is the ONLY thing that checks types at
+       all — Vite and Vitest transpile TypeScript without checking it, so a `never` guard
+       that never runs would otherwise pass every test. */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

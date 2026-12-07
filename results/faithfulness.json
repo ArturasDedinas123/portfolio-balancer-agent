@@ -1,0 +1,97 @@
+{
+  "run": {
+    "timestamp_utc": "2026-08-06T07:34:47.925077+00:00",
+    "agent_model": "openai/gpt-4.1-mini",
+    "judge_model": "openai/gpt-4.1-mini",
+    "threshold": 0.8,
+    "dataset": "data/eval/faithfulness_questions.jsonl"
+  },
+  "aggregate": {
+    "case_count": 8,
+    "scored": 8,
+    "mean_faithfulness": 0.9209,
+    "passed": 6
+  },
+  "cases": [
+    {
+      "id": "concept_ter",
+      "kind": "corpus",
+      "question": "What is a TER and why is tracking difference broader than TER alone?",
+      "answer": "The TER (Total Expense Ratio) is the annual running cost of holding a fund, expressed as a percentage of assets, and it is deducted gradually from the fund's value. It directly reduces the net return an investor keeps over the long run and is one of the few costs an investor can control.\n\nHowever, tracking difference is broader than TER alone because it reflects the realized gap between a fund and its index, which includes not only the TER but also other factors such as withholding tax drag, securities-lending income, transaction and rebalancing costs inside the fund, and index-licensing fees. These additional factors cause funds with the same TER to still show different tracking differences. Thus, tracking difference measures the actual net deviation from the index return, while TER is just one component of the fund's cost structure.",
+      "n_contexts": 6,
+      "score": 0.7777777777777778,
+      "reason": "The score is 0.78 because the actual output incorrectly states that TER itself directly reduces net return, whereas the context clarifies that it is the level of TER that affects net return. Additionally, the output implies investors control TER specifically, but the context indicates investors control costs in general, not TER directly.",
+      "passed": false
+    },
+    {
+      "id": "concept_ucits",
+      "kind": "corpus",
+      "question": "What is a UCITS ETF and why does the wrapper matter for European investors?",
+      "answer": "A UCITS ETF is an exchange-traded fund that complies with the European regulatory framework called UCITS (Undertakings for Collective Investment in Transferable Securities). This framework imposes rules on diversification, liquidity, and standardized disclosures, making UCITS ETFs a common and regulated wrapper for passive index exposure for European retail investors.\n\nThe wrapper matters because a UCITS ETF is domiciled in a specific country (commonly Ireland or Luxembourg), which affects the withholding tax on dividends from the underlying holdings. This withholding tax drag impacts the long-term performance of the fund. The domicile is a property of the fund itself, separate from where it is listed or quoted, and is important for European investors to consider.",
+      "n_contexts": 5,
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment.",
+      "passed": true
+    },
+    {
+      "id": "concept_rebalancing",
+      "kind": "corpus",
+      "question": "What is rebalancing and why do investors do it?",
+      "answer": "Rebalancing is the process of buying and selling assets in a portfolio to bring the asset allocation back to its original target mix after it has drifted due to different growth rates of the holdings. For example, if a portfolio was originally 80% equities and 20% bonds, but equities have risen faster and now represent 88%, rebalancing would involve selling some equities and buying bonds to restore the 80/20 balance.\n\nInvestors rebalance primarily for risk control, to keep the portfolio's risk level aligned with their original intention, and for discipline, as it enforces a mechanical \"buy low, sell high\" approach by trimming winners and adding to laggards. Rebalancing is a risk-management tool rather than a guaranteed way to increase returns, and it should be done according to a pre-set rule to avoid emotional decisions. However, it can incur transaction costs and tax consequences, so the frequency and method of rebalancing should consider these factors.",
+      "n_contexts": 8,
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context.",
+      "passed": true
+    },
+    {
+      "id": "concept_diversification",
+      "kind": "corpus",
+      "question": "Why does correlation matter for diversification?",
+      "answer": "Correlation matters for diversification because it measures how assets move in relation to each other, on a scale from -1 to +1. When assets have low or negative correlations, their price movements do not align closely, which reduces the overall portfolio volatility for a given level of expected return. This means that combining less correlated assets can lower the portfolio's risk more effectively than simply averaging the individual asset volatilities. In contrast, assets with a correlation close to +1 move together, offering little diversification benefit.\n\nIn essence, diversification works by mixing assets that do not move in perfect unison, thereby smoothing out the portfolio's returns and reducing risk. This principle is fundamental to Modern Portfolio Theory (MPT), which uses the correlation matrix to calculate portfolio volatility and optimize the risk-return trade-off.",
+      "n_contexts": 8,
+      "score": 0.875,
+      "reason": "The score is 0.88 because the actual output incorrectly states that MPT uses the correlation matrix for portfolio volatility and optimization, whereas the context specifies it uses the covariance matrix.",
+      "passed": true
+    },
+    {
+      "id": "alloc_target",
+      "kind": "policy",
+      "question": "What allocation should I hold?",
+      "answer": "Taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1, you should hold approximately 95% in equity and 5% in bonds. This allocation reflects a long-term growth focus with high equity exposure and a small bond sleeve for risk reduction. The policy advises rebalancing annually or if any sleeve drifts more than ±5 percentage points from its target. If you want, I can help you build a portfolio with specific UCITS ETFs from the candidate funds for each sleeve.",
+      "n_contexts": 1,
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment.",
+      "passed": true
+    },
+    {
+      "id": "alloc_build",
+      "kind": "policy",
+      "question": "Build me a portfolio.",
+      "answer": "I have built a balanced portfolio for your 15-year horizon using the illustrative-v1 policy. It holds 75% equity split evenly across four broad regional ETFs (VWCE.DE, IWDA.AS, IS3N.DE, CPXJ.L) and 25% bonds split evenly across four bond ETFs (AGGU.L, IBTM.L, IEGA.L, IGLT.L). The portfolio's historical annualized return over 58 months is about 7.4% with a volatility of 10.3% and a Sharpe ratio of 0.72, reflecting a moderate risk-return profile. The average correlation among holdings is 0.50, indicating reasonable diversification across asset classes and regions. Would you like to explore any specific fund metrics or discuss rebalancing?",
+      "n_contexts": 2,
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions; the actual output fully aligns with the retrieval context.",
+      "passed": true
+    },
+    {
+      "id": "metrics_single",
+      "kind": "tool",
+      "question": "Show the historical metrics for IWDA.AS over 5 years.",
+      "answer": "The IWDA.AS fund's historical metrics over the full 59 months (almost exactly 5 years) show an annualized return of about 12.7% with an annualized volatility of approximately 13.3%. Its Sharpe ratio is around 0.96, indicating a reasonable risk-adjusted return, and the maximum drawdown experienced was about -14%. These figures are based on monthly data with a 0% risk-free rate and are historical, not predictive.",
+      "n_contexts": 1,
+      "score": 1.0,
+      "reason": "The score is 1.00 because there are no contradictions between the actual output and the retrieval context, indicating perfect alignment.",
+      "passed": true
+    },
+    {
+      "id": "metrics_compare",
+      "kind": "tool",
+      "question": "Compare IWDA.AS and AGGU.L over 5 years.",
+      "answer": "Comparing IWDA.AS and AGGU.L over the past 5 years, measured over 59 months with no material shortening, IWDA.AS has shown a significantly higher annualized return and Sharpe ratio. IWDA.AS delivered an annualized return of about 12.7% with a Sharpe ratio of 0.96, indicating better risk-adjusted performance. In contrast, AGGU.L had a much lower annualized return near 0.7% and a Sharpe ratio of 0.14, reflecting lower returns and risk-adjusted outcomes. This difference largely reflects their distinct mandates and asset class exposures.",
+      "n_contexts": 1,
+      "score": 0.7142857142857143,
+      "reason": "The score is 0.71 because the actual output rounds the annualized returns and Sharpe ratios slightly differently from the retrieval context, showing minor numerical inaccuracies such as stating 12.7% instead of 12.68% for IWDA.AS and 0.7% instead of 0.68% for AGGU.L, as well as rounding Sharpe ratios to 0.96 and 0.14 instead of the more precise 0.9560 and 0.1380.",
+      "passed": false
+    }
+  ]
+}

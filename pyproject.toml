@@ -1,0 +1,51 @@
+[project]
+name = "long-term-portfolio-balancer"
+version = "0.2.0"
+description = "Long-term portfolio balancer: asset allocation, fund selection and rebalancing for UCITS ETFs"
+requires-python = ">=3.14"
+dependencies = [
+    # LLM + LangChain (let uv resolve a coherent 1.x set; pinned exactly in uv.lock)
+    "langchain>=1.2",
+    "langchain-openai>=1.1",
+    "langchain-community>=0.4",   # FastEmbedEmbeddings + document loaders
+    "langchain-text-splitters>=1.1",
+    "fastembed>=0.8",             # local, torch-free embeddings (BAAI/bge-small-en-v1.5)
+    # Tools
+    "yfinance>=0.2",
+    "pandas>=2.2",
+    "numpy>=2",
+    # UI + config
+    "streamlit>=1.40",
+    # Declared explicitly although Streamlit already pulls it in: the acceptance harness
+    # renders answers through it to decide what the reader actually sees, so relying on it
+    # arriving transitively would let an unrelated Streamlit change break the test suite.
+    "markdown-it-py>=3",
+    "python-dotenv>=1",
+    "pydantic>=2",
+    "plotly>=6.8.0",
+    "langchain-ollama>=1.1.0",
+    "deepeval>=4,<5",
+    "fastapi>=0.141.1",
+    "uvicorn>=0.52.1",
+    "sse-starlette>=3.4.8",
+    "langgraph-checkpoint-sqlite>=3.1.1",
+    "httpx>=0.28.1",
+]
+
+# Application project, not an installable library: install deps only, don't build the repo.
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+# `uv run pytest` only works because uv puts the INVOCATION DIRECTORY on sys.path, so the
+# suite passed from the repo root and failed from anywhere else — an external review ran it
+# elsewhere and got ModuleNotFoundError for `src`, `api` and `scripts`. `package = false`
+# means installation cannot rescue the imports, so the path is declared here instead and
+# `make test` is hermetic wherever it runs.
+pythonpath = ["."]
+testpaths = ["tests"]

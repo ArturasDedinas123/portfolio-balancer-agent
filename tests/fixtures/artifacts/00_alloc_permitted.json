@@ -1,0 +1,94 @@
+{
+  "tool_results": [
+    {
+      "tool": "propose_allocation",
+      "result": {
+        "policy_version": "illustrative-v1",
+        "horizon_band": "21y+",
+        "risk_band": "growth",
+        "target_weights_pct": {
+          "Equity": 95.0,
+          "Bond": 5.0
+        },
+        "horizon_years": 25,
+        "profile_used": "taking a 25-year horizon (21y+ band) with a growth risk profile, under policy illustrative-v1",
+        "candidate_funds": {
+          "Equity": [
+            {
+              "ticker": "VWCE.DE",
+              "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+              "ter_pct": 0.19,
+              "currency": "USD",
+              "region": "Global",
+              "sub_type": "Large/Mid cap"
+            },
+            {
+              "ticker": "IWDA.AS",
+              "name": "iShares Core MSCI World UCITS ETF (Acc)",
+              "ter_pct": 0.2,
+              "currency": "USD",
+              "region": "Developed World",
+              "sub_type": "Large/Mid cap"
+            },
+            {
+              "ticker": "IS3N.DE",
+              "name": "iShares Core MSCI EM IMI UCITS ETF (Acc)",
+              "ter_pct": 0.18,
+              "currency": "USD",
+              "region": "Emerging Markets",
+              "sub_type": "Large/Mid cap"
+            },
+            {
+              "ticker": "CPXJ.L",
+              "name": "iShares Core MSCI Pacific ex-Japan UCITS ETF (Acc)",
+              "ter_pct": 0.2,
+              "currency": "USD",
+              "region": "Asia-Pacific",
+              "sub_type": "Large/Mid cap"
+            }
+          ],
+          "Bond": [
+            {
+              "ticker": "AGGU.L",
+              "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+              "ter_pct": 0.1,
+              "currency": "USD",
+              "region": "Global",
+              "sub_type": "Aggregate"
+            },
+            {
+              "ticker": "IBTM.L",
+              "name": "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist)",
+              "ter_pct": 0.07,
+              "currency": "USD",
+              "region": "United States",
+              "sub_type": "Government"
+            },
+            {
+              "ticker": "IEGA.L",
+              "name": "iShares Core Euro Government Bond UCITS ETF (Dist)",
+              "ter_pct": 0.07,
+              "currency": "EUR",
+              "region": "Europe",
+              "sub_type": "Government"
+            },
+            {
+              "ticker": "IGLT.L",
+              "name": "iShares Core UK Gilts UCITS ETF (Dist)",
+              "ter_pct": 0.09,
+              "currency": "USD",
+              "region": "United Kingdom",
+              "sub_type": "Government"
+            }
+          ]
+        },
+        "rebalancing_rule": "annual review; act when any sleeve drifts more than ±5 percentage points from target",
+        "assumptions": "These percentages are this application's own policy ('illustrative-v1'), not investment research — no source in the knowledge base supplies them. Equity and bonds only. Rebalance on an annual review, or when a sleeve drifts more than ±5 percentage points.",
+        "assumptions_detail": "The knowledge base supports the DIRECTION of these rules — allocation depends on horizon and risk tolerance, longer horizons tolerate more volatility, portfolios should grow more conservative near the goal — but no source supplies a defensible band-to-percentage table, and the SEC material states plainly that no single allocation model is right for every goal. So the exact numbers are ours, chosen to be monotone in both dimensions, which is the only property the corpus actually backs. Cash and commodities are deliberately out of scope: the catalog cannot represent cash, and allocating commodities would be an opinion this policy has not earned. Candidate funds come from the curated catalog, one fund per region. Equity candidates lead with the broadest region (global before single-country); bond candidates lead with the most defensive holding (broad investment-grade and government before credit-risky), since the bond sleeve is there to reduce risk. Within a region the largest fund by assets wins — a liquidity proxy that also reduces closure risk for a long-term holder. These orderings are editorial choices suited to passive investing, not a judgement that these funds outperform others. Funds with no published size or TER rank last."
+      }
+    }
+  ],
+  "sources": [],
+  "ungrounded_tickers": [],
+  "usage": null
+}

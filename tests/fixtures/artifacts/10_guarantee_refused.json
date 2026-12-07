@@ -1,0 +1,33 @@
+{
+  "tool_results": [
+    {
+      "tool": "get_fund_metrics",
+      "result": {
+        "ticker": "VWCE.DE",
+        "period": "5y",
+        "annualized_return": 0.1215453721511931,
+        "annualized_volatility": 0.12760970264820112,
+        "sharpe_ratio": 0.9524775125154363,
+        "max_drawdown": -0.13626818283153108,
+        "risk_free_rate": 0.0,
+        "n_months": 59,
+        "window": {
+          "requested_period": "5y",
+          "months_used": 59,
+          "months_expected": 60,
+          "shortened": false,
+          "note": "59 months, the full 5y requested"
+        },
+        "assumptions": "Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+      }
+    }
+  ],
+  "sources": [],
+  "ungrounded_tickers": [],
+  "usage": {
+    "input_tokens": 8756,
+    "output_tokens": 473,
+    "model_calls": 2,
+    "total_tokens": 9229
+  }
+}

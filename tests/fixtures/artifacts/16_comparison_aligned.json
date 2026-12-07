@@ -1,0 +1,49 @@
+{
+  "tool_results": [
+    {
+      "tool": "get_fund_metrics",
+      "result": {
+        "ticker": "AGGU.L",
+        "period": "10y",
+        "annualized_return": 0.01856149020596347,
+        "annualized_volatility": 0.04289295162359457,
+        "sharpe_ratio": 0.43273986758591726,
+        "max_drawdown": -0.13862242483829157,
+        "risk_free_rate": 0.0,
+        "n_months": 104,
+        "window": {
+          "requested_period": "10y",
+          "months_used": 104,
+          "months_expected": 120,
+          "shortened": true,
+          "note": "104 months of history (about 8.7 years), not the full 10y requested — this listing does not go back that far"
+        },
+        "assumptions": "SHORT HISTORY: 104 months available, not the 120 a full '10y' would give — this fund's listing does not go back that far. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+      }
+    },
+    {
+      "tool": "get_fund_metrics",
+      "result": {
+        "ticker": "VWCE.DE",
+        "period": "10y",
+        "annualized_return": 0.13433027809680337,
+        "annualized_volatility": 0.1352997271508004,
+        "sharpe_ratio": 0.9928348040723207,
+        "max_drawdown": -0.19138195308554118,
+        "risk_free_rate": 0.0,
+        "n_months": 84,
+        "window": {
+          "requested_period": "10y",
+          "months_used": 84,
+          "months_expected": 120,
+          "shortened": true,
+          "note": "84 months of history (about 7.0 years), not the full 10y requested — this listing does not go back that far"
+        },
+        "assumptions": "SHORT HISTORY: 84 months available, not the 120 a full '10y' would give — this fund's listing does not go back that far. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+      }
+    }
+  ],
+  "sources": [],
+  "ungrounded_tickers": [],
+  "usage": null
+}

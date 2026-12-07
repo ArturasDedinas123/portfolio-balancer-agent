@@ -1,0 +1,8 @@
+{"id":"concept_ter","kind":"corpus","question":"What is a TER and why is tracking difference broader than TER alone?"}
+{"id":"concept_ucits","kind":"corpus","question":"What is a UCITS ETF and why does the wrapper matter for European investors?"}
+{"id":"concept_rebalancing","kind":"corpus","question":"What is rebalancing and why do investors do it?"}
+{"id":"concept_diversification","kind":"corpus","question":"Why does correlation matter for diversification?"}
+{"id":"alloc_target","kind":"policy","setup_turns":["My horizon is 25 years and my risk tolerance is growth"],"question":"What allocation should I hold?"}
+{"id":"alloc_build","kind":"policy","setup_turns":["My horizon is 15 years and my risk tolerance is balanced"],"question":"Build me a portfolio."}
+{"id":"metrics_single","kind":"tool","question":"Show the historical metrics for IWDA.AS over 5 years."}
+{"id":"metrics_compare","kind":"tool","question":"Compare IWDA.AS and AGGU.L over 5 years."}

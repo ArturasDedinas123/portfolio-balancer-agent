@@ -1,0 +1,60 @@
+{
+  "tool_results": [
+    {
+      "tool": "compare_funds",
+      "result": {
+        "period": "10y",
+        "rows": [
+          {
+            "ticker": "AGGU.L",
+            "name": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc)",
+            "region": "Global",
+            "sub_type": "Aggregate",
+            "ter_pct": 0.1,
+            "mandate": "iShares Core Global Aggregate Bond UCITS ETF USD Hedged (Acc) — Global, Aggregate, TER 0.1%",
+            "period": "10y",
+            "annualized_return": 0.008232493284373095,
+            "annualized_volatility": 0.0452919097839222,
+            "sharpe_ratio": 0.18176520538984822,
+            "max_drawdown": -0.13862242483829135,
+            "risk_free_rate": 0.0,
+            "n_months": 84
+          },
+          {
+            "ticker": "VWCE.DE",
+            "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+            "region": "Global",
+            "sub_type": "Large/Mid cap",
+            "ter_pct": 0.19,
+            "mandate": "Vanguard FTSE All-World UCITS ETF (Acc) — Global, Large/Mid cap, TER 0.19%",
+            "period": "10y",
+            "annualized_return": 0.13433027809680337,
+            "annualized_volatility": 0.1352997271508004,
+            "sharpe_ratio": 0.9928348040723207,
+            "max_drawdown": -0.19138195308554118,
+            "risk_free_rate": 0.0,
+            "n_months": 84
+          }
+        ],
+        "comparison_note": "These funds track DIFFERENT mandates, so neither is a better version of the other — say what each holds and let the investor choose. A higher trailing return is not a reason to prefer one.",
+        "window": {
+          "requested_period": "10y",
+          "months_used": 84,
+          "months_available_per_holding": {
+            "AGGU.L": 105,
+            "VWCE.DE": 85
+          },
+          "limited_by": [
+            "VWCE.DE"
+          ],
+          "shortened": true,
+          "note": "measured over the 84 months these funds share (about 7.0 years), limited by VWCE.DE — not the full 10y requested"
+        },
+        "assumptions": "WINDOW ALIGNED AND SHORTENED: all funds measured over the 84 months they share, of a possible 104, limited by VWCE.DE. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive."
+      }
+    }
+  ],
+  "sources": [],
+  "ungrounded_tickers": [],
+  "usage": null
+}

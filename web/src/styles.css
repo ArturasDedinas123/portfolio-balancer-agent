@@ -1,0 +1,64 @@
+:root { color-scheme: light dark; --line: #8883; --warn: #b45309; --err: #b91c1c; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
+.disclaimer { font-size: .85rem; opacity: .75; margin: 0 0 1.5rem; }
+.transcript { display: flex; flex-direction: column; gap: 1.25rem; flex: 1; }
+.turn-user { align-self: flex-end; max-width: 80%; background: #7773; padding: .5rem .9rem; border-radius: .9rem; }
+.card { border: 1px solid var(--line); border-radius: .6rem; padding: .8rem; margin: .8rem 0; overflow-x: auto; }
+.card-header { display: flex; gap: .6rem; align-items: baseline; font-size: .9rem; margin-bottom: .5rem; }
+.card-title { font-weight: 600; }
+.card-policy { opacity: .7; font-size: .8rem; }
+.card-disclosure { background: #f59e0b22; border-left: 3px solid var(--warn); padding: .45rem .7rem; margin: .5rem 0; font-size: .87rem; border-radius: .2rem; }
+.card-footnote, .block-caption, .turn-cost, .chart-omission { font-size: .82rem; opacity: .8; }
+.block-table { border-collapse: collapse; width: 100%; font-size: .88rem; margin: .5rem 0; }
+.block-table th, .block-table td { border-bottom: 1px solid var(--line); padding: .3rem .5rem; text-align: left; }
+.block-table td [data-reason] { border-bottom: 1px dotted var(--warn); cursor: help; }
+.alert { padding: .55rem .8rem; border-radius: .4rem; font-size: .9rem; }
+.alert-warning { background: #f59e0b22; border-left: 3px solid var(--warn); }
+.alert-error { background: #ef444422; border-left: 3px solid var(--err); }
+.status { font-size: .87rem; opacity: .8; font-family: ui-monospace, monospace; }
+/* STICKY inside the chat column, not FIXED to the viewport. Fixed with `left: 0; right: 0`
+   spanned the whole window and sat on top of the sidebar's bottom strip — which is exactly
+   where `New chat` lives, so the button rendered, passed its tests, and was covered by the
+   message box. The symptom was "there is no New chat button". */
+.composer { position: sticky; bottom: 0; display: flex; gap: .5rem; padding: .8rem 0; background: Canvas; border-top: 1px solid var(--line); }
+.composer input { flex: 1; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .5rem; font: inherit; background: transparent; color: inherit; }
+.composer button { padding: .6rem 1.2rem; border-radius: .5rem; border: 1px solid var(--line); font: inherit; cursor: pointer; }
+.composer input:disabled, .composer button:disabled { opacity: .5; cursor: not-allowed; }
+details summary { cursor: pointer; font-size: .87rem; }
+.layout { display: flex; gap: 1.5rem; align-items: flex-start; }
+.sidebar { width: 20rem; flex: none; border-right: 1px solid var(--line); height: 100vh; position: sticky; top: 0; font-size: .88rem; display: flex; flex-direction: column; }
+/* The scrollable part. `New chat` used to be the last element inside the scroller, so on any
+   normal screen it sat below the fold — rendered, tested, and unreachable without scrolling
+   the sidebar to the bottom. An affordance you cannot find is close to one that is missing. */
+.sidebar-scroll { flex: 1; overflow-y: auto; padding: 1rem; }
+.sidebar-footer { flex: none; padding: .7rem 1rem; border-top: 1px solid var(--line); background: Canvas; }
+.sidebar h2 { font-size: .95rem; margin: 1rem 0 .4rem; }
+.sidebar section { padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+.sidebar label { display: block; margin: .45rem 0; }
+.sidebar select, .sidebar input { width: 100%; padding: .35rem; margin-top: .15rem; border: 1px solid var(--line); border-radius: .3rem; background: transparent; color: inherit; font: inherit; }
+.sidebar button { padding: .4rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: transparent; color: inherit; font: inherit; cursor: pointer; margin-top: .4rem; }
+.sidebar button:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: .4rem; }
+.row button { flex: 1; }
+.basket-row { display: grid; grid-template-columns: 1fr 4.5rem 2rem; gap: .3rem; align-items: center; margin: .2rem 0; }
+.basket-row input { margin-top: 0; }
+.hint { font-size: .8rem; opacity: .75; margin: .3rem 0; }
+.profile-set { background: #22c55e22; border-left: 3px solid #16a34a; padding: .4rem .6rem; border-radius: .2rem; }
+.new-chat { width: 100%; margin: 0; }
+/* The column fills whatever the sidebar leaves. Capping it wasted the rest — first as dead
+   space on the right, then as symmetrical margins, which is tidier but no less empty.
+   The readability argument for a narrow column applies to PROSE, and this page is mostly
+   cards, tables and a correlation heatmap, all of which are easier to read wider. So the
+   measure moves to the prose itself (below) rather than constraining everything. */
+.app { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; padding: 1.5rem 1.5rem 0; }
+
+/* Paragraphs keep a readable measure; tables and charts do not inherit it. */
+.disclaimer, .answer, .turn-user { max-width: 78ch; }
+.blocked-image { font-size: .8rem; opacity: .7; }
+@media (max-width: 900px) { .layout { flex-direction: column; } .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); } }
+
+.block-chart { width: 100%; }
+.card { width: 100%; }

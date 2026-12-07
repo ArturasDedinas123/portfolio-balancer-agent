@@ -1,0 +1,87 @@
+{
+  "alerts": [],
+  "cards": [
+    {
+      "tool": "get_fund_metrics",
+      "title": "📈 VWCE.DE · 5y",
+      "policy_version": null,
+      "disclosure": null,
+      "body": [
+        {
+          "columns": [
+            "Metric",
+            "Value"
+          ],
+          "rows": [
+            [
+              {
+                "display": "Annualised return",
+                "value": "Annualised return",
+                "reason": null
+              },
+              {
+                "display": "12.15%",
+                "value": 0.1215453721511931,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Annualised volatility",
+                "value": "Annualised volatility",
+                "reason": null
+              },
+              {
+                "display": "12.76%",
+                "value": 0.12760970264820112,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Sharpe ratio",
+                "value": "Sharpe ratio",
+                "reason": null
+              },
+              {
+                "display": "0.95",
+                "value": 0.9524775125154363,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Max drawdown",
+                "value": "Max drawdown",
+                "reason": null
+              },
+              {
+                "display": "-13.63%",
+                "value": -0.13626818283153108,
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "Months",
+                "value": "Months",
+                "reason": null
+              },
+              {
+                "display": "59",
+                "value": "59",
+                "reason": null
+              }
+            ]
+          ],
+          "kind": "table"
+        }
+      ],
+      "footnote": "Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive.",
+      "detail": null
+    }
+  ],
+  "cost": "🧮 9,229 tokens this turn (8,756 in · 473 out) across 2 model calls",
+  "sources": [],
+  "schema_version": "1"
+}

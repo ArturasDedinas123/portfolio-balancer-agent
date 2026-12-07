@@ -1,0 +1,95 @@
+{
+  "alerts": [],
+  "cards": [
+    {
+      "tool": "compare_funds",
+      "title": "📊 Comparison · 10y",
+      "policy_version": null,
+      "disclosure": "measured over the 84 months these funds share (about 7.0 years), limited by VWCE.DE — not the full 10y requested",
+      "body": [
+        {
+          "columns": [
+            "Ticker",
+            "Ann. return",
+            "Ann. vol",
+            "Sharpe",
+            "Max DD",
+            "Months"
+          ],
+          "rows": [
+            [
+              {
+                "display": "AGGU.L",
+                "value": "AGGU.L",
+                "reason": null
+              },
+              {
+                "display": "0.82%",
+                "value": 0.008232493284373095,
+                "reason": null
+              },
+              {
+                "display": "4.53%",
+                "value": 0.0452919097839222,
+                "reason": null
+              },
+              {
+                "display": "0.18",
+                "value": 0.18176520538984822,
+                "reason": null
+              },
+              {
+                "display": "-13.86%",
+                "value": -0.13862242483829135,
+                "reason": null
+              },
+              {
+                "display": "84",
+                "value": "84",
+                "reason": null
+              }
+            ],
+            [
+              {
+                "display": "VWCE.DE",
+                "value": "VWCE.DE",
+                "reason": null
+              },
+              {
+                "display": "13.43%",
+                "value": 0.13433027809680337,
+                "reason": null
+              },
+              {
+                "display": "13.53%",
+                "value": 0.1352997271508004,
+                "reason": null
+              },
+              {
+                "display": "0.99",
+                "value": 0.9928348040723207,
+                "reason": null
+              },
+              {
+                "display": "-19.14%",
+                "value": -0.19138195308554118,
+                "reason": null
+              },
+              {
+                "display": "84",
+                "value": "84",
+                "reason": null
+              }
+            ]
+          ],
+          "kind": "table"
+        }
+      ],
+      "footnote": "WINDOW ALIGNED AND SHORTENED: all funds measured over the 84 months they share, of a possible 104, limited by VWCE.DE. Monthly data; return annualised x12, volatility x sqrt(12); risk-free rate 0.00%. Figures are historical, not predictive.",
+      "detail": null
+    }
+  ],
+  "cost": null,
+  "sources": [],
+  "schema_version": "1"
+}
